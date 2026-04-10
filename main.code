@@ -1,0 +1,16 @@
+const express = require('express');
+const Unblocker = require('unblocker');
+const app = express();
+
+// Create the proxy instance
+const unblocker = new Unblocker({ prefix: '/proxy/' });
+
+// Tell the app to use the unblocker
+app.use(unblocker);
+
+// Set the port (GitHub Codespaces uses 8080 by default)
+const port = process.env.PORT || 8080;
+
+app.listen(port).on('upgrade', unblocker.onUpgrade);
+
+console.log(`Unblocker is running at http://localhost:${port}/proxy/https://google.com`);
